@@ -36,7 +36,10 @@ func prettyAddress(addr *zpb.Address) string {
 		address := net.TCPAddr{IP: net.IP(ipPort.IpAddress), Port: int(ipPort.Port)}
 		return address.String()
 	}
-	panic(fmt.Sprintf("Address type not supported for %s", addr))
+	if uds := addr.GetUdsAddress(); uds != nil {
+		return uds.GetFilename()
+	}
+	return addr.GetOtherAddress().GetName()
 }
 
 func printChannelTraceEvents(events []*zpb.ChannelTraceEvent) {
